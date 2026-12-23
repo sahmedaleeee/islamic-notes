@@ -1,86 +1,40 @@
-# Islamic Notes
+<p align="center"><img src="docs/banner.jpg" alt="Islamic Notes" width="100%"></p>
 
-A study app that gathers Islamic study notes in one place: the Prophets, the Mothers of the Believers, the Sahaba, the Imams, surah commentaries, Memorize Surah al-Baqarah, Hajj and du‘a notes, with timelines, daily dhikr, du‘a flash cards and Scroll & learn.
+<p align="center"><a href="https://sahmedaleeee.github.io/islamic-notes/"><b>▶&nbsp; Open the app</b></a> &nbsp;·&nbsp; works on phone, tablet and computer</p>
 
-**Open the app:** https://sahmedaleeee.github.io/islamic-notes/
+<table><tr><td align="center"><img src="docs/home.jpg" width="150"><br><sub><b>Home</b></sub></td><td align="center"><img src="docs/library.jpg" width="150"><br><sub><b>Library</b></sub></td><td align="center"><img src="docs/reader.jpg" width="150"><br><sub><b>Reader</b></sub></td><td align="center"><img src="docs/flashcards.jpg" width="150"><br><sub><b>Flash cards</b></sub></td><td align="center"><img src="docs/scroll.jpg" width="150"><br><sub><b>Scroll & learn</b></sub></td></tr></table>
 
-## How to use the app
+## What’s inside
 
-### Home
-*Your starting point*
+| | |
+|---|---|
+| **Library** | Prophets in order, Mothers of the Believers, Sahaba, Imams & Scholars, Surahs (Concise Commentary, Deeper Look, Memorize Al-Baqarah), Hajj and du‘a notes, topic notes |
+| **Timelines** | The Prophets, the Prophet’s life ﷺ, the Companions, the Mothers of the Believers, the Imams, family and teacher trees |
+| **Daily dhikr** | Morning, evening, sleep, salah and more, with counters that reset each day |
+| **Flash cards** | 141 du‘a cards in 11 sets, with English or Urdu meaning and context |
+| **Scroll & learn** | Swipe through any topic one short piece at a time, in order |
 
-- **Continue reading** reopens the last note you read, at the place you stopped. The bar shows how much of it you have read.
-- Search sits at the top: type a name, topic or word (e.g. Badr, Yunus, patience).
-- The four shortcuts open Timelines, Daily dhikr, Flash cards and Scroll & learn.
-- **Library** tiles open each collection; **Recently opened** lists the notes you read last.
-- The gear (top right) opens Settings.
+## How to use it
 
-### Library
-*All notes, arranged by topic*
+<table><tr><td width="200" valign="top"><img src="docs/home.jpg" width="190"></td><td valign="top"><h3>Home</h3><p><i>Your starting point</i></p><ul><li><b>Continue reading</b> reopens the last note you read, at the place you stopped. The bar shows how much of it you have read.</li><li>Search sits at the top: type a name, topic or word (e.g. Badr, Yunus, patience).</li><li>The four shortcuts open Timelines, Daily dhikr, Flash cards and Scroll &amp; learn.</li><li><b>Library</b> tiles open each collection; <b>Recently opened</b> lists the notes you read last.</li><li>The gear (top right) opens Settings.</li></ul></td></tr></table>
 
-- Collections: Prophets (in their order), Mothers of the Believers, Sahaba, Imams & Scholars, Surahs (Concise Commentary, Deeper Look, Memorize Al-Baqarah), Hajj notes, Du‘a notes and topic notes.
-- Inside a collection, the tabs at the top switch between its groups.
-- Each row shows the note’s number in the series, its number of sections and how much you have read.
+<table><tr><td width="200" valign="top"><img src="docs/library.jpg" width="190"></td><td valign="top"><h3>Library</h3><p><i>All notes, arranged by topic</i></p><ul><li>Collections: Prophets (in their order), Mothers of the Believers, Sahaba, Imams &amp; Scholars, Surahs (Concise Commentary, Deeper Look, Memorize Al-Baqarah), Hajj notes, Du‘a notes and topic notes.</li><li>Inside a collection, the tabs at the top switch between its groups.</li><li>Each row shows the note’s number in the series, its number of sections and how much you have read.</li></ul></td></tr></table>
 
-### Reading a note
-*Contents, zoom and find*
+<table><tr><td width="200" valign="top"><img src="docs/reader.jpg" width="190"></td><td valign="top"><h3>Reading a note</h3><p><i>Contents, zoom and find</i></p><ul><li><b>Contents</b> lists the chapters; tap one to jump to it.</li><li><b>− 100% +</b> makes the text smaller or larger; tap the percentage to reset. Pinch and double-tap do not zoom.</li><li>The magnifier finds a word inside the note and highlights every match.</li><li>Qur’an cards (blue edge) use the quran.com text; hadith cards (gold edge) use sunnah.com; red “Verify” boxes flag weak or disputed reports.</li><li>Your place in each note is saved, so it opens where you left off.</li></ul></td></tr></table>
 
-- **Contents** lists the chapters; tap one to jump to it.
-- **− 100% +** makes the text smaller or larger; tap the percentage to reset. Pinch and double-tap do not zoom.
-- The magnifier finds a word inside the note and highlights every match.
-- Qur’an cards (blue edge) use the quran.com text; hadith cards (gold edge) use sunnah.com; red “Verify” boxes flag weak or disputed reports.
-- Your place in each note is saved, so it opens where you left off.
+<h3>Search</h3><p><i>Titles, chapters and full text</i></p><ul><li>Searches the adhkar and the titles and chapter headings of every note.</li><li><b>Search inside all notes</b> searches the full text; opening a result highlights the word in the note.</li></ul>
 
-### Search
-*Titles, chapters and full text*
+<table><tr><td width="200" valign="top"><img src="docs/timelines.jpg" width="190"></td><td valign="top"><h3>Timelines</h3><p><i>Prophets, the Seerah, Sahaba, Imams, family trees</i></p><ul><li>Pick a timeline or tree with the buttons at the top.</li><li>Drag with one finger to move around; zoom with the + and − buttons (or the mouse wheel on a computer).</li><li>Tap a person or event to read their notes.</li></ul></td></tr></table>
 
-- Searches the adhkar and the titles and chapter headings of every note.
-- **Search inside all notes** searches the full text; opening a result highlights the word in the note.
+<table><tr><td width="200" valign="top"><img src="docs/dhikr.jpg" width="190"></td><td valign="top"><h3>Daily dhikr</h3><p><i>Morning, evening and more, with counters</i></p><ul><li>Open a set (e.g. Morning Adhkar) and tap each dhikr to count it; a set shows how many you finished today.</li><li>Counters start again each day; Settings has <b>Reset today’s counters</b>.</li><li>Qur’anic adhkar can play recitation (this needs internet).</li></ul></td></tr></table>
 
-### Timelines
-*Prophets, the Seerah, Sahaba, Imams, family trees*
+<table><tr><td width="200" valign="top"><img src="docs/flashcards.jpg" width="190"></td><td valign="top"><h3>Flash cards</h3><p><i>Du‘as by type, with meaning and context</i></p><ul><li>Choose a set: Umrah, Hajj, tawaf and sa‘i, ‘Arafah, forgiveness, the Prophets, the Companions and more.</li><li><b>Meaning</b>: Off, English, اردو or Both. With Off, tap <b>Show meaning</b> to test yourself first.</li><li><b>Context</b> switch shows the story and source behind each du‘a.</li><li><b>One by one</b>: Previous/Next, swipe left or right, or tap a card number. <b>List</b> shows the whole set.</li><li><b>− +</b> changes the card size. The app remembers your settings and the card you were on.</li></ul></td></tr></table>
 
-- Pick a timeline or tree with the buttons at the top.
-- Drag with one finger to move around; zoom with the + and − buttons (or the mouse wheel on a computer).
-- Tap a person or event to read their notes.
+<table><tr><td width="200" valign="top"><img src="docs/scroll.jpg" width="190"></td><td valign="top"><h3>Scroll &amp; learn</h3><p><i>Learn one short piece at a time</i></p><ul><li>Pick a topic (a flash-card set or any library group) and swipe up, like a reel. It goes in order, note after note.</li><li>The dropdown at the top lists the notes and the sections of the current note; pick one to jump there.</li><li><b>Open note</b> opens the full note at that section.</li><li>Each topic remembers where you stopped; <b>Continue</b> brings you back. At the end you can start again or choose another topic.</li><li>On a computer: arrow keys, Page Up/Down or the space bar.</li></ul></td></tr></table>
 
-### Daily dhikr
-*Morning, evening and more, with counters*
+<h3>Settings</h3><p><i>Text size, theme and defaults</i></p><ul><li>Arabic size and reading text size.</li><li>Open translation or transliteration by default.</li><li>Theme: Auto, Light or Dark.</li></ul>
 
-- Open a set (e.g. Morning Adhkar) and tap each dhikr to count it; a set shows how many you finished today.
-- Counters start again each day; Settings has **Reset today’s counters**.
-- Qur’anic adhkar can play recitation (this needs internet).
-
-### Flash cards
-*Du‘as by type, with meaning and context*
-
-- Choose a set: Umrah, Hajj, tawaf and sa‘i, ‘Arafah, forgiveness, the Prophets, the Companions and more.
-- **Meaning**: Off, English, اردو or Both. With Off, tap **Show meaning** to test yourself first.
-- **Context** switch shows the story and source behind each du‘a.
-- **One by one**: Previous/Next, swipe left or right, or tap a card number. **List** shows the whole set.
-- **− +** changes the card size. The app remembers your settings and the card you were on.
-
-### Scroll & learn
-*Learn one short piece at a time*
-
-- Pick a topic (a flash-card set or any library group) and swipe up, like a reel. It goes in order, note after note.
-- The dropdown at the top lists the notes and the sections of the current note; pick one to jump there.
-- **Open note** opens the full note at that section.
-- Each topic remembers where you stopped; **Continue** brings you back. At the end you can start again or choose another topic.
-- On a computer: arrow keys, Page Up/Down or the space bar.
-
-### Settings
-*Text size, theme and defaults*
-
-- Arabic size and reading text size.
-- Open translation or transliteration by default.
-- Theme: Auto, Light or Dark.
-
-### Good to know
-*Offline use and saved progress*
-
-- The Android app and the single-file version work offline. The web link loads notes from the internet as you open them.
-- Reading positions, counters, flash-card places and settings are saved on each device separately.
+<h3>Good to know</h3><p><i>Offline use and saved progress</i></p><ul><li>The Android app and the single-file version work offline. The web link loads notes from the internet as you open them.</li><li>Reading positions, counters, flash-card places and settings are saved on each device separately.</li></ul>
 
 ## About the content
 
