@@ -652,6 +652,8 @@ body.feeding #hdr,body.feeding .totop{display:none}
 .gd summary span{color:var(--muted);font-size:13px}
 .gd ul{margin:0;padding:0 16px 12px 32px;line-height:1.55;font-size:14.5px}
 .gd li{margin:0 0 6px}
+/* keep the details panel on screen under the map (not full screen) */
+body:not(.vfs) .vinfo{max-height:30vh;overflow:auto}
 
 html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,input,label{touch-action:manipulation}</style>
 </head>
@@ -937,7 +939,7 @@ function panZoom(box, g, W, H, onTap){
  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
  box.addEventListener('wheel', e => { e.preventDefault(); const r = box.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top) }, {passive: false});
  fit();
- return {fit, setSize: (w, h) => { SZ.W = w; SZ.H = h }, place: (x, y, k, bx, by_) => { st.k = k; st.x = bx - x * k; st.y = by_ - y * k; apply() }, zoom: f => zoomAt(f, box.clientWidth / 2, box.clientHeight / 2), center: (x, y) => { st.x = box.clientWidth / 2 - x * st.k; st.y = box.clientHeight / 2 - y * st.k; apply() }};
+ return {fit, setSize: (w, h) => { SZ.W = w; SZ.H = h }, place: (x, y, k, bx, by_) => { st.k = k; st.x = bx - x * k; st.y = by_ - y * k; apply() }, zoom: f => zoomAt(f, box.clientWidth / 2, box.clientHeight / 2), center: (x, y) => { st.x = box.clientWidth / 2 - x * st.k; st.y = box.clientHeight / 2 - y * st.k; apply() }, shift: (dx, dy) => { st.x += dx; st.y += dy; apply() }};
 }
 let PZ = null, VCLEAR = null;
 function vizClear(){ if (VCLEAR) VCLEAR(); $('#vinfo').innerHTML = '' }
@@ -1846,6 +1848,28 @@ addEventListener('keydown', e => { if (!T || /input|textarea/i.test(e.target.tag
  if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); f.scrollBy({top: f.clientHeight}) }
  if (e.key === 'ArrowUp' || e.key === 'PageUp'){ e.preventDefault(); f.scrollBy({top: -f.clientHeight}) } });
 if (/^#feed(\/|$)/.test(location.hash)) route();
+})();
+
+/* keep the details panel on screen under the map (not full screen) */
+(function(){
+  let busy=false;
+  function fit(){
+    busy=false;
+    const v=document.getElementById('viz'), i=document.getElementById('vinfo');
+    if(!v||!i) return;
+    const h0=v.clientHeight, sh=()=>{ const d=v.clientHeight-h0; if(d&&typeof PZ!=='undefined'&&PZ&&PZ.shift) PZ.shift(0,d/2); };
+    if(document.body.classList.contains('vfs')||!i.innerHTML.trim()){ v.style.height=''; v.style.minHeight=''; i.style.maxHeight=''; sh(); return; }
+    i.style.maxHeight='';
+    const ih=Math.min(i.scrollHeight, Math.round(innerHeight*0.34));
+    i.style.maxHeight=ih+'px';
+    const top=v.getBoundingClientRect().top+scrollY;
+    v.style.minHeight='200px';
+    v.style.height=Math.max(200, innerHeight-top-ih-22)+'px'; sh();
+  }
+  const q=()=>{ if(!busy){busy=true; requestAnimationFrame(fit);} };
+  new MutationObserver(ms=>{ for(const m of ms){ const t=m.target; if(t.id==='vinfo'||(t.closest&&t.closest('#vinfo'))||m.attributeName==='class'){ q(); return; } } })
+    .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  addEventListener('resize',q);
 })();
 </script>
 </body>
