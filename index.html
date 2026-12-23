@@ -1480,56 +1480,6 @@ window.RD_SET = () => $('#setBtn').click();
 const ph = (title, ar, sub, extra) => `<div class="ph"><div class="tt">${ar ? `<span class="ar" lang="ar">${ar}</span>` : ''}<h1>${esc(title)}</h1>${sub ? `<span class="s">${sub}</span>` : ''}</div>${extra || ''}</div>`;
 const bk = (label, hash) => `<button class="bk" onclick="go('${hash}')">${BACK}${esc(label)}</button>`;
 
-const HOWTO = `<h2 class="hh" id="howto">How to use the app</h2>
-<div class="gd">
-<details open><summary><b>Home</b><span>Your starting point</span></summary><ul>
-<li><b>Continue reading</b> reopens the last note you read, at the place you stopped. The bar shows how much of it you have read.</li>
-<li>Search sits at the top: type a name, topic or word (e.g. Badr, Yunus, patience).</li>
-<li>The four shortcuts open Timelines, Daily dhikr, Flash cards and Scroll &amp; learn.</li>
-<li><b>Library</b> tiles open each collection; <b>Recently opened</b> lists the notes you read last.</li>
-<li>The gear (top right) opens Settings.</li></ul></details>
-<details><summary><b>Library</b><span>All notes, arranged by topic</span></summary><ul>
-<li>Collections: Prophets (in their order), Mothers of the Believers, Sahaba, Imams &amp; Scholars, Surahs (Concise Commentary, Deeper Look, Memorize Al-Baqarah), Hajj notes, Du‘a notes and topic notes.</li>
-<li>Inside a collection, the tabs at the top switch between its groups.</li>
-<li>Each row shows the note’s number in the series, its number of sections and how much you have read.</li></ul></details>
-<details><summary><b>Reading a note</b><span>Contents, zoom and find</span></summary><ul>
-<li><b>Contents</b> lists the chapters; tap one to jump to it.</li>
-<li><b>− 100% +</b> makes the text smaller or larger; tap the percentage to reset. Pinch and double-tap do not zoom.</li>
-<li>The magnifier finds a word inside the note and highlights every match.</li>
-<li>Qur’an cards (blue edge) use the quran.com text; hadith cards (gold edge) use sunnah.com; red “Verify” boxes flag weak or disputed reports.</li>
-<li>Your place in each note is saved, so it opens where you left off.</li></ul></details>
-<details><summary><b>Search</b><span>Titles, chapters and full text</span></summary><ul>
-<li>Searches the adhkar and the titles and chapter headings of every note.</li>
-<li><b>Search inside all notes</b> searches the full text; opening a result highlights the word in the note.</li></ul></details>
-<details><summary><b>Timelines</b><span>Prophets, the Seerah, Sahaba, Imams, family trees</span></summary><ul>
-<li>Pick a timeline or tree with the buttons at the top.</li>
-<li>Drag with one finger to move around; zoom with the + and − buttons (or the mouse wheel on a computer).</li>
-<li>Tap a person or event to read their notes.</li></ul></details>
-<details><summary><b>Daily dhikr</b><span>Morning, evening and more, with counters</span></summary><ul>
-<li>Open a set (e.g. Morning Adhkar) and tap each dhikr to count it; a set shows how many you finished today.</li>
-<li>Counters start again each day; Settings has <b>Reset today’s counters</b>.</li>
-<li>Qur’anic adhkar can play recitation (this needs internet).</li></ul></details>
-<details><summary><b>Flash cards</b><span>Du‘as by type, with meaning and context</span></summary><ul>
-<li>Choose a set: Umrah, Hajj, tawaf and sa‘i, ‘Arafah, forgiveness, the Prophets, the Companions and more.</li>
-<li><b>Meaning</b>: Off, English, اردو or Both. With Off, tap <b>Show meaning</b> to test yourself first.</li>
-<li><b>Context</b> switch shows the story and source behind each du‘a.</li>
-<li><b>One by one</b>: Previous/Next, swipe left or right, or tap a card number. <b>List</b> shows the whole set.</li>
-<li><b>− +</b> changes the card size. The app remembers your settings and the card you were on.</li></ul></details>
-<details><summary><b>Scroll &amp; learn</b><span>Learn one short piece at a time</span></summary><ul>
-<li>Pick a topic (a flash-card set or any library group) and swipe up, like a reel. It goes in order, note after note.</li>
-<li>The dropdown at the top lists the notes and the sections of the current note; pick one to jump there.</li>
-<li><b>Open note</b> opens the full note at that section.</li>
-<li>Each topic remembers where you stopped; <b>Continue</b> brings you back. At the end you can start again or choose another topic.</li>
-<li>On a computer: arrow keys, Page Up/Down or the space bar.</li></ul></details>
-<details><summary><b>Settings</b><span>Text size, theme and defaults</span></summary><ul>
-<li>Arabic size and reading text size.</li>
-<li>Open translation or transliteration by default.</li>
-<li>Theme: Auto, Light or Dark.</li></ul></details>
-<details><summary><b>Good to know</b><span>Offline use and saved progress</span></summary><ul>
-<li>The Android app and the single-file version work offline. The web link loads notes from the internet as you open them.</li>
-<li>Reading positions, counters, flash-card places and settings are saved on each device separately.</li></ul></details>
-</div>
-`;
 function home(){
  const rec = store.get('recent', []).map(id => BYID[id]).filter(Boolean);
  const c = rec[0];
@@ -1543,7 +1493,7 @@ function home(){
   + (wide ? '' : searchBox())
   + `<div class="hgrid">${cont}${xp}</div>`
   + `<h2 class="hh">Library</h2><div class="ctiles">${tiles}</div>`
-  + (more.length ? `<h2 class="hh">Recently opened</h2><div class="rec">${more.map(n => `<button onclick="go('read/${n.id}')"><span class="t">${esc(n.name)}</span><span class="s">${esc(n.cat)}${pct(n.id) ? ' · ' + pct(n.id) + '%' : ''}</span></button>`).join('')}</div>` : '') + HOWTO;
+  + (more.length ? `<h2 class="hh">Recently opened</h2><div class="rec">${more.map(n => `<button onclick="go('read/${n.id}')"><span class="t">${esc(n.name)}</span><span class="s">${esc(n.cat)}${pct(n.id) ? ' · ' + pct(n.id) + '%' : ''}</span></button>`).join('')}</div>` : '');
 }
 function libAll(){
  $('#app').innerHTML = ph('Library', 'المكتبة', `${NOTES.length} notes in ${CAT_ORDER.length} collections`) + searchBox() +
