@@ -804,6 +804,44 @@ input[type=range]{accent-color:var(--green)}
 .nr:hover{border-color:var(--goldl)!important}
 .file .fn{font-family:Serif4,Georgia,serif}
 
+/* flash cards: brighter section colours in dark mode */
+:root[data-theme="dark"] .fcc,:root[data-theme="dark"] .fcrow,:root[data-theme="dark"] .fccx{--cc:color-mix(in srgb,var(--c) 32%,#fff)}
+:root[data-theme="dark"] .fcc{border-color:color-mix(in srgb,var(--c) 70%,#fff 10%);background:#2b2f34}
+:root[data-theme="dark"] .fcc:before{background:linear-gradient(90deg,var(--cc),color-mix(in srgb,var(--c) 60%,#deac55))}
+:root[data-theme="dark"] .fch .no{border-color:var(--cc);color:var(--cc);background:color-mix(in srgb,var(--c) 30%,transparent)}
+:root[data-theme="dark"] .fch .t,:root[data-theme="dark"] .fch .ut{color:var(--cc)}
+:root[data-theme="dark"] .fcst{color:#ced4da}
+:root[data-theme="dark"] .fcar{background:#1f2125;border-color:#deac55}
+:root[data-theme="dark"] .fccx{background:color-mix(in srgb,var(--c) 22%,#2b2f34);border-left-color:var(--cc);color:#e9ecef}
+:root[data-theme="dark"] .fcrow .fcdot{background:color-mix(in srgb,var(--c) 75%,#fff 8%)}
+:root[data-theme="dark"] .fcseg button.on{background:#deac55;color:#1f2125;font-weight:700}
+:root[data-theme="dark"] .fctb .sw input:checked+.tg{background:#deac55}
+:root[data-theme="dark"] .fcshow{color:#deac55}
+:root[data-theme="dark"] .fccx b{color:var(--cc)}
+:root[data-theme="dark"] .fcdots button.on{background:#deac55;color:#1f2125;border-color:#deac55;font-weight:700}
+:root[data-theme="dark"] .fcnav button,:root[data-theme="dark"] .fctb .zb{color:#e9ecef}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .fcc,:root:not([data-theme="light"]) .fcrow,:root:not([data-theme="light"]) .fccx{--cc:color-mix(in srgb,var(--c) 32%,#fff)}
+:root:not([data-theme="light"]) .fcc{border-color:color-mix(in srgb,var(--c) 70%,#fff 10%);background:#2b2f34}
+:root:not([data-theme="light"]) .fcc:before{background:linear-gradient(90deg,var(--cc),color-mix(in srgb,var(--c) 60%,#deac55))}
+:root:not([data-theme="light"]) .fch .no{border-color:var(--cc);color:var(--cc);background:color-mix(in srgb,var(--c) 30%,transparent)}
+:root:not([data-theme="light"]) .fch .t,:root:not([data-theme="light"]) .fch .ut{color:var(--cc)}
+:root:not([data-theme="light"]) .fcst{color:#ced4da}
+:root:not([data-theme="light"]) .fcar{background:#1f2125;border-color:#deac55}
+:root:not([data-theme="light"]) .fccx{background:color-mix(in srgb,var(--c) 22%,#2b2f34);border-left-color:var(--cc);color:#e9ecef}
+:root:not([data-theme="light"]) .fcrow .fcdot{background:color-mix(in srgb,var(--c) 75%,#fff 8%)}
+:root:not([data-theme="light"]) .fcseg button.on{background:#deac55;color:#1f2125;font-weight:700}
+:root:not([data-theme="light"]) .fctb .sw input:checked+.tg{background:#deac55}
+:root:not([data-theme="light"]) .fcshow{color:#deac55}
+:root:not([data-theme="light"]) .fccx b{color:var(--cc)}
+:root:not([data-theme="light"]) .fcdots button.on{background:#deac55;color:#1f2125;border-color:#deac55;font-weight:700}
+:root:not([data-theme="light"]) .fcnav button,:root:not([data-theme="light"]) .fctb .zb{color:#e9ecef}
+}
+/* flash-card list: keep the coloured badge per section (not the diamond) */
+.nr .no.fcdot{clip-path:none!important;border-radius:10px!important;width:auto!important;min-width:48px;height:40px!important;padding:0 7px;background:var(--c)!important;color:#fff!important;font-size:15px;white-space:nowrap}
+:root[data-theme="dark"] .nr .no.fcdot{background:color-mix(in srgb,var(--c) 62%,#fff 12%)!important;color:#fff!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nr .no.fcdot{background:color-mix(in srgb,var(--c) 62%,#fff 12%)!important}}
+
 html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,input,label{touch-action:manipulation}</style>
 </head>
 <body>
