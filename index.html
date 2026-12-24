@@ -2074,7 +2074,7 @@ if (/^#feed(\/|$)/.test(location.hash)) route();
   const hdr = $('#hdr'), setBtn = $('#setBtn');
   if (hdr && !hdr.querySelector('.qsbar')){
     const bar = document.createElement('div'); bar.className = 'qsbar';
-    bar.innerHTML = `<button class="brand" aria-label="Home"><b lang="ar">ن</b><span>Islamic Notes</span></button>
+    bar.innerHTML = `<button class="brand" aria-label="Home"><b lang="ar">علم</b><span>Islamic Notes</span></button>
       <label class="search"><input id="qsq" type="search" placeholder="Search notes, people, ayat…" autocomplete="off"></label>
       <div class="tools"><button class="ib" id="qsHelp" aria-label="Guide" title="Guide">${IC.help}</button></div>`;
     hdr.innerHTML = ''; hdr.appendChild(bar);
