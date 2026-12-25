@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | **Library** | Prophets in order, Mothers of the Believers, Sahaba, Imams & Scholars, Surahs (Concise Commentary, Deeper Look, Memorize Al-Baqarah), Hajj and du‘a notes, topic notes |
-| **Timelines** | The Prophets, the Prophet’s life ﷺ, the Companions, the Mothers of the Believers, the Imams, family and teacher trees |
+| **Timelines** | The Prophets, the Prophet’s life ﷺ, the Companions, the Mothers of the Believers and the Imams; a family tree (by person or by clan) and teachers and students |
 | **Daily dhikr** | Morning, evening, sleep, salah and more, with counters that reset each day |
 | **Flash cards** | 141 du‘a cards in 11 sets, with English or Urdu meaning and context |
 | **Scroll & learn** | Swipe through any topic one short piece at a time, in order |
@@ -31,7 +31,7 @@
 
 <h3>Search</h3><p><i>Titles, chapters and full text</i></p><ul><li>Searches the adhkar and the titles and chapter headings of every note.</li><li><b>Search inside all notes</b> searches the full text; opening a result highlights the word in the note.</li></ul>
 
-<table><tr><td width="200" valign="top"><img src="docs/timelines.jpg" width="190"></td><td valign="top"><h3>Timelines</h3><p><i>Prophets, the Seerah, Sahaba, Imams, family trees</i></p><ul><li>Pick a timeline or tree with the buttons at the top.</li><li>Drag with one finger to move around; zoom with the + and − buttons (or the mouse wheel on a computer).</li><li>Tap a person or event to read their notes. The details panel opens below the map.</li><li>The family tree links the clans of Quraysh (Hashim, Umayyah, Taym, ‘Adi, Makhzum, Zuhrah, Jumah, Sahm, ‘Amir) up to Lu’ayy, so each person’s line shows how they join the Prophet’s ﷺ line.</li></ul></td></tr></table>
+<table><tr><td width="200" valign="top"><img src="docs/timelines.jpg" width="190"></td><td valign="top"><h3>Timelines</h3><p><i>History in order, family trees and chains of scholars</i></p><ul><li>The page has two groups: <b>Timelines</b> (the Prophets, the Prophet’s life ﷺ, the Companions, the Mothers of the Believers, the Imams) and <b>Family &amp; scholars</b>.</li><li>Every timeline has the same layout: a filter box, era buttons to jump, an <b>Overview</b> chart you can fold away, then the events as cards.</li><li><b>Family tree → Person</b>: pick anyone (or search) to see their line back to Adam, parents, spouses, children (grouped by mother) and brothers and sisters. Tap any name to move to them. Marriages are shown here.</li><li><b>Family tree → Clans</b>: a tidy outline of each family — Prophets’ lineage, all Quraysh, Banu Hashim, Umayyah, Taym, ‘Adi, Makhzum, Zuhrah, Asad, Jumah, Sahm, ‘Amir and the other families.</li><li><b>Teachers and students</b>: pick a scholar to see whom they learned from and who learned from them, or browse by generation.</li></ul></td></tr></table>
 
 <table><tr><td width="200" valign="top"><img src="docs/dhikr.jpg" width="190"></td><td valign="top"><h3>Daily dhikr</h3><p><i>Morning, evening and more, with counters</i></p><ul><li>Open a set (e.g. Morning Adhkar) and tap each dhikr to count it; a set shows how many you finished today.</li><li>Counters start again each day; Settings has <b>Reset today’s counters</b>.</li><li>Qur’anic adhkar can play recitation (this needs internet).</li></ul></td></tr></table>
 

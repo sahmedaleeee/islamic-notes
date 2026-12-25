@@ -945,6 +945,126 @@ a.ayl{color:var(--green);text-decoration:underline;text-decoration-style:dotted;
 .rd h2.myhead,.rd h3.myhead{position:relative;padding-right:76px}
 .rd h2.myhead .myb,.rd h3.myhead .myb{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 .lang-ur .qsbar .search input::placeholder{font-family:Nast,serif;direction:rtl;text-align:right}
+/* ===== Timelines v2 ===== */
+.tl2grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:0 0 22px}
+.tl2c{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer;box-shadow:var(--shadow);min-height:72px}
+.tl2c:hover{border-color:var(--goldl)}
+.tl2c .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--green);display:grid;place-items:center}
+.tl2c .ic svg{width:24px;height:24px}
+.tl2c .tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tl2c .t{font:700 15.5px Sans,system-ui,sans-serif;color:var(--green)}
+.tl2c .s{font-size:13px;color:var(--muted);line-height:1.4}
+.tl2c .n{flex:none;font:700 12px Sans,system-ui,sans-serif;color:var(--gold);background:var(--goldbg);border-radius:999px;padding:3px 9px}
+/* timeline page */
+.tl2bar{position:sticky;top:var(--hh,64px);z-index:6;background:var(--bg);padding:8px 0 8px;margin:0 0 10px;border-bottom:1px solid var(--line)}
+.tl2s,.fam-s{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 10px;height:40px;position:relative}
+.tl2s svg,.fam-s svg{width:17px;height:17px;color:var(--muted);flex:none}
+.tl2s input,.fam-s input{flex:1;border:0;background:none;outline:none;font:inherit;font-size:15px;color:var(--ink);min-width:0}
+.tl2eras{display:flex;gap:6px;overflow-x:auto;padding:8px 0 0;scrollbar-width:none}
+.tl2eras::-webkit-scrollbar{display:none}
+.tl2eras button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 12px;font:600 13px Sans,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.tl2eras button.on{background:var(--btn);border-color:var(--btn);color:var(--onbtn)}
+.tl2ov{border:1px solid var(--line);background:var(--card);border-radius:12px;margin:0 0 14px;overflow:hidden}
+.tl2ov summary{display:flex;justify-content:space-between;cursor:pointer;padding:10px 14px;font:700 12px Sans,system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);list-style:none}
+.tl2ov summary::-webkit-details-marker{display:none}
+.tl2ov summary:after,.tl2ov summary:before{display:none!important}
+.tl2ov .ovb{overflow-x:auto;padding:0 12px 12px}
+.tl2ov .ovb .chart,.tl2ov .ovb > div{margin:0!important;border:0!important;box-shadow:none!important;background:none!important}
+.tl2bars{display:flex;flex-direction:column;gap:5px}
+.tl2bars button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;border:0;background:none;text-align:left;cursor:pointer;padding:3px 0;font:inherit;position:relative}
+.tl2bars .b{grid-column:1/3;height:8px;border-radius:4px;background:var(--green);opacity:.75}
+.tl2bars .l{font:600 13px Sans,system-ui,sans-serif;color:var(--ink)}
+.tl2bars .c{font:700 12px Sans,system-ui,sans-serif;color:var(--muted)}
+.tl2era{margin:0 0 18px;scroll-margin-top:150px}
+.tl2era .eh{display:flex;align-items:center;gap:12px;background:var(--btn);color:var(--onbtn);border-radius:12px;padding:10px 14px;margin:0 0 10px}
+.tl2era .eh .k{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font:700 13px Sans,system-ui,sans-serif}
+.tl2era .eh div{flex:1;display:flex;flex-direction:column}
+.tl2era .eh b{font:700 15.5px Sans,system-ui,sans-serif}
+.tl2era .eh span{font-size:12.5px;opacity:.8}
+.tl2era .eh .c{flex:none;font:700 12px Sans,system-ui,sans-serif;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 9px;opacity:1}
+.tl2r{position:relative;margin:0 0 10px 14px;padding:12px 14px 12px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
+.tl2r:before{content:"";position:absolute;left:-14px;top:0;bottom:-10px;width:2px;background:var(--line)}
+.tl2r:after{content:"";position:absolute;left:-19px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--gold)}
+.tl2r.hit{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.tl2r .when{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.tl2r .w{font:700 12.5px Sans,system-ui,sans-serif;color:var(--gold)}
+.tl2r .a{font:700 11px Sans,system-ui,sans-serif;color:var(--green);background:var(--soft);border-radius:999px;padding:1px 8px}
+.tl2r .who{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 4px}
+.tl2r .who .nm{font:700 16px Sans,system-ui,sans-serif;color:var(--green)}
+.tl2r .who .arn{font-family:Amiri,serif;font-size:18px;color:var(--gold)}
+.tl2r .x{margin:2px 0 4px;line-height:1.6;font-size:15.5px!important}
+.tl2r ul,.tl2r li{font-size:14.5px!important}
+.tl2r ul{margin:4px 0 4px 18px;padding:0;line-height:1.55;font-size:.96em}
+.tl2r .sr{font-size:12.5px;color:var(--muted);font-style:italic;margin-top:4px}
+.tl2r .nt{font-size:13px;color:#8a5a12;background:var(--goldbg);border-radius:8px;padding:6px 9px;margin-top:6px;line-height:1.5}
+:root[data-theme="dark"] .tl2r .nt{color:#f0d49a}
+.tl2none{color:var(--muted);text-align:center;padding:20px}
+/* family + teachers */
+.fam-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.fam-top .fam-s{flex:1;min-width:220px}
+.seg2{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg2 button{border:0;background:none;padding:9px 16px;font:600 14px Sans,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.seg2 button.on{background:var(--btn);color:var(--onbtn)}
+.fam-sug{position:absolute;left:0;right:0;top:44px;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.15);max-height:60vh;overflow:auto;padding:4px}
+.fam-sug button{display:flex;flex-direction:column;gap:1px;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;cursor:pointer;font:inherit;color:var(--ink)}
+.fam-sug button:hover{background:var(--soft)}
+.fam-sug b{font:700 14px Sans,system-ui,sans-serif;color:var(--green)}
+.fam-sug span{font-size:12.5px;color:var(--muted)}
+.fam-sug p{margin:8px 10px;color:var(--muted)}
+.fam-lin{display:flex;align-items:center;gap:8px;margin:0 0 10px;min-width:0}
+.fam-lin .k{flex:none;font:700 11px Sans,system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.fam-lin .ls{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:2px 0 6px;min-width:0}
+.fam-lin .ls button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:4px 10px;font:600 12.5px Sans,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.fam-lin .ls button.g{border-style:dashed;color:var(--muted)}
+.fam-lin .ls i{color:var(--muted);font-style:normal}
+.fam-card{border:1px solid var(--goldl);border-radius:16px;background:var(--card);padding:16px 18px;margin:0 0 14px;box-shadow:var(--shadow);border-top:5px solid var(--green)}
+.fam-card.pr{border-top-color:var(--gold)}
+.fam-card .nmr{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
+.fam-card h2{margin:0;font:700 22px Sans,system-ui,sans-serif;color:var(--green)}
+.fam-card .ar{font-family:Amiri,serif;font-size:24px;color:var(--gold)}
+.fam-card .d{color:var(--ink2);margin:4px 0 0;line-height:1.5}
+.fam-card .role{margin:8px 0 0;font-weight:600;color:var(--ink)}
+.fam-card .note2{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--ink2);background:var(--soft);border-radius:10px;padding:8px 10px}
+.fam-card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lk{border:1px solid var(--line);background:var(--bg);color:var(--green);border-radius:999px;padding:5px 11px;font:600 13px Sans,system-ui,sans-serif;cursor:pointer}
+.fam-sec{margin:0 0 14px}
+.fam-sec h3{font:700 12px Sans,system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.fam-sec h3 i{font-style:normal;color:var(--gold);margin-left:4px}
+.fam-sub{font:600 12.5px Sans,system-ui,sans-serif;color:var(--muted);margin:6px 0 6px}
+.fam-sub .lk{padding:2px 9px;font-size:12.5px}
+.fam-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.fp{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;min-width:0}
+.fp:hover{border-color:var(--goldl)}
+.fp .n{font:700 14.5px Sans,system-ui,sans-serif;color:var(--green);overflow-wrap:anywhere}
+.fp .d{font-size:12.5px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fp .st{font:700 11px Sans,system-ui,sans-serif;color:var(--gold)}
+.fp.pr{border-left:3px solid var(--gold)}
+.fp.mu{background:var(--goldbg)}
+.fam-sec.gen{scroll-margin-top:90px}
+/* clan outline */
+.clan-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.clan-chips button{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 12px;font:600 13px Sans,system-ui,sans-serif;cursor:pointer}
+.clan-chips button.on{background:var(--btn);border-color:var(--btn);color:var(--onbtn)}
+.clan-more{margin:0 0 10px}
+.clan-more summary{cursor:pointer;font:700 12px Sans,system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.clan-more summary i{font-style:normal;color:var(--gold)}
+.clan-tools{display:flex;gap:8px;margin:0 0 8px}
+.clan-tools button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;font:600 13px Sans,system-ui,sans-serif;cursor:pointer}
+.clan-tree,.clan-tree ul{list-style:none;margin:0;padding:0}
+.clan-tree{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 8px}
+.clan-tree ul{margin-left:15px;padding-left:12px;border-left:1.5px solid var(--line)}
+.clan-tree li.sh > ul{display:none}
+.clan-tree .r{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:4px 4px;border-radius:8px;position:relative}
+.clan-tree ul > li > .r:before{content:"";position:absolute;left:-13px;top:50%;width:10px;border-top:1.5px solid var(--line)}
+.clan-tree .r:hover{background:var(--soft)}
+.clan-tree .tg{flex:none;width:24px;height:24px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--green);font:700 14px Sans,system-ui,sans-serif;cursor:pointer;line-height:1;padding:0}
+.clan-tree .tg0{flex:none;width:24px}
+.clan-tree .nm{border:0;background:none;padding:0;font:700 14.5px Sans,system-ui,sans-serif;color:var(--green);cursor:pointer;text-align:left}
+.clan-tree .nm.pr{color:var(--gold)}
+.clan-tree .ar{font-family:Amiri,serif;font-size:16px;color:var(--gold)}
+.clan-tree .d{font-size:12.5px;color:var(--muted);flex-basis:100%;margin-left:32px;line-height:1.35}
+.clan-tree .cnt{font:700 11px Sans,system-ui,sans-serif;color:var(--muted);background:var(--bg);border-radius:999px;padding:1px 7px}
+@media (max-width:560px){.tl2grid{grid-template-columns:1fr}.fam-row{grid-template-columns:1fr 1fr}.fam-card h2{font-size:19px}.tl2r{margin-left:10px}.seg2 button{padding:8px 13px}}
 
 html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,input,label{touch-action:manipulation}</style>
 </head>
@@ -2597,6 +2717,334 @@ if (/^#feed(\/|$)/.test(location.hash)) route();
   const tick = () => { qd = false; barBtn(); settingsExtras(); homeTile(); decorate(); const cx = $('#app'); if (cx){ cx.querySelectorAll('.fccx, .fcref').forEach(x => { if (!x.dataset.ay){ x.dataset.ay = 1; ayahLinks(x) } }) } if (UR()) urdu(document.body) };
   new MutationObserver(() => { if (!qd){ qd = true; requestAnimationFrame(tick) } }).observe(document.body, {childList: true, subtree: true});
   tick();
+})();
+
+/* ===== Timelines module v2: hub, unified timelines, family tree (person + clan views), teacher–student ===== */
+(function(){
+  if (typeof TL === 'undefined') return;
+  const $ = s => document.querySelector(s);
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const UR = () => store.get('lang', 'en') === 'ur';
+  const L = (en, ur) => UR() ? ur : en;
+  const IC = {
+    tl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="18" cy="12" r="2"/></svg>',
+    tree: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="4.5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="18.5" r="2.2"/><path d="M12 6.7V12M6 16.3V12h12v4.3"/></svg>',
+    line: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="4" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="20" r="2"/><path d="M12 6v4M12 14v4"/></svg>',
+    teach: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>',
+    srch: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg>'
+  };
+  const back = (label, hash) => `<button class="bk" onclick="go('${hash}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 5-7 7 7 7"/></svg>${E(label)}</button>`;
+  const head = (title, ar, sub) => `<div class="ph"><div class="tt">${ar ? `<span class="ar" lang="ar">${ar}</span>` : ''}<h1>${E(title)}</h1>${sub ? `<span class="s">${sub}</span>` : ''}</div></div>`;
+  const chips = (name, ctx) => { try { return typeof PCHIPS === 'function' ? PCHIPS(name, ctx || '') : '' } catch (e){ return '' } };
+
+  /* ================= family data: one record per person ================= */
+  const T = TL.trees[0];
+  const NODES = []; // {n, ar, d, note, prophet, p (parent idx), c: [idx], root}
+  (function flat(){
+    const walk = (x, p, root) => { const i = NODES.length; NODES.push({n: x.n, ar: x.ar, d: x.d, note: x.note, prophet: !!x.prophet, p, c: [], root: root < 0 ? i : root, raw: x}); if (p >= 0) NODES[p].c.push(i); (x.c || []).forEach(ch => walk(ch, i, root < 0 ? i : root)); return i };
+    T.roots.forEach(r => walk(r, -1, -1));
+  })();
+  const ADAM = NODES.findIndex(n => n.n === 'Adam' && n.p < 0);
+  const inAdam = i => ADAM >= 0 && NODES[i].root === ADAM;
+  const nm = i => NODES[i].n, pn = i => NODES[i].p >= 0 ? NODES[NODES[i].p].n : null;
+  function find(name, parent){
+    let adam = false; if (name && name[0] === '@'){ adam = true; name = name.slice(1) }
+    const ok = i => adam ? inAdam(i) : !inAdam(i);
+    const c = NODES.map((x, i) => i).filter(i => NODES[i].n === name && (parent === null ? NODES[i].p < 0 : pn(i) === parent) && ok(i));
+    if (c.length) return c[0];
+    const c2 = NODES.map((x, i) => i).filter(i => NODES[i].n === name && ok(i)); return c2.length === 1 ? c2[0] : -1;
+  }
+  // union-find of nodes that are the same person
+  const UF = NODES.map((x, i) => i); const F = i => UF[i] === i ? i : (UF[i] = F(UF[i])); const U = (a, b) => { if (a < 0 || b < 0) return; a = F(a); b = F(b); if (a !== b) UF[b] = a };
+  const SPOUSE = []; // [a, b, label]
+  const CONT = {}; // node -> node where the line continues (non-identity lineage link)
+  const SEE = []; // [a, b, labelA, labelB] other connections
+  const EXTRA_PARENT = []; // [child, parent]
+  T.links.forEach(l => {
+    const a = find(l[0], l[1]), b = find(l[2], l[3]); if (a < 0 || b < 0) return;
+    if (l[4] === 'mar') SPOUSE.push([a, b, l[5] || '']);
+    else if (l[4] === 'same') U(a, b);
+    else if (l[4] === 'rel'){
+      const ident = NODES[a].n === NODES[b].n || (l[0][0] !== '@' && l[2][0] !== '@');
+      if (ident) U(a, b); else if (/^Lineage to Adam/.test(l[5] || '') && /^\(/.test(NODES[b].n)) CONT[a] = b; else SEE.push([a, b, l[5] || '', l[6] || '']);
+    }
+  });
+  // the Prophet ﷺ: his wives' root joins his own node
+  const PROOT = NODES.findIndex(n => n.n === 'The Prophet ﷺ' && n.p < 0);
+  const MUH = NODES.findIndex((n, i) => n.n === 'Muhammad ﷺ' && !inAdam(i));
+  const WIFE = new Set();
+  const norm = s => String(s || '').toLowerCase().replace(/[‘’'ʿʾ`]/g, '').replace(/\s+/g, ' ').trim();
+  function matchPerson(full, skip){
+    const inner = (full.match(/\(([^)]+)\)/) || [])[1];
+    const keys = [full, full.replace(/\s*\(.*\)/, ''), inner].filter(Boolean);
+    for (const k of keys){
+      const [first, rest] = k.split(/ (?:bint|ibn|bin) /);
+      const fh = rest ? norm(rest).split(' ').filter(w => !/^(abi|abu|al|ibn|bint)$/.test(w)).pop() || '' : '';
+      const cand = NODES.map((x, i) => i).filter(i => !skip(i) && !inAdam(i) && (norm(NODES[i].n) === norm(k) || (norm(NODES[i].n) === norm(first) && fh && norm(pn(i) || '').includes(fh))));
+      if (cand.length) return cand[0];
+    }
+    return -1;
+  }
+  if (PROOT >= 0 && MUH >= 0){
+    U(MUH, PROOT);
+    NODES[PROOT].c.forEach(w => {
+      WIFE.add(w); SPOUSE.push([MUH, w, '']);
+      const hit = matchPerson(NODES[w].n, i => i === w || NODES[i].root === PROOT);
+      if (hit >= 0) U(hit, w);
+    });
+  }
+  // couple roots "A & B": children belong to both; the couple joins A (or B)
+  const COUPLE = {}; const isGrp = s => /^\(/.test(s);
+  NODES.forEach((x, i) => {
+    if (!/ & /.test(x.n) || i === PROOT) return;
+    const [a, b] = x.n.split(' & ').map(s => s.trim());
+    const ga = matchPerson(a, j => j === i), gb = matchPerson(b, j => j === i);
+    COUPLE[i] = {a, b, ga, gb};
+    if (ga >= 0){ U(ga, i); if (gb >= 0) SPOUSE.push([ga, gb, x.d || '']); x.c.forEach(ch => gb >= 0 && !isGrp(NODES[ch].n) && EXTRA_PARENT.push([ch, gb])) }
+    else if (gb >= 0){ U(gb, i); x.c.forEach(ch => 0) }
+  });
+  // spread identity along matching names: same-named parents and children of one person are one person too
+  for (let pass = 0; pass < 8; pass++){
+    let ch = false; const grp = {}; NODES.forEach((x, i) => { (grp[F(i)] = grp[F(i)] || []).push(i) });
+    Object.values(grp).forEach(ns => {
+      if (ns.length < 2) return;
+      const par = {}, kid = {};
+      ns.forEach(i => { const x = NODES[i]; if (x.p >= 0 && x.p !== PROOT && !WIFE.has(x.p)) (par[NODES[x.p].n] = par[NODES[x.p].n] || []).push(x.p); x.c.forEach(c => (kid[NODES[c].n] = kid[NODES[c].n] || []).push(c)) });
+      [...Object.values(par), ...Object.values(kid)].forEach(arr => { for (let k = 1; k < arr.length; k++) if (F(arr[0]) !== F(arr[k])){ U(arr[0], arr[k]); ch = true } });
+    });
+    if (!ch) break;
+  }
+  // children listed twice under one person (e.g. under the Prophet ﷺ and under their mother) are one person
+  (function(){
+    const grp = {}; NODES.forEach((x, i) => { (grp[F(i)] = grp[F(i)] || []).push(i) });
+    const m = F(MUH);
+    Object.entries(grp).forEach(([g, ns]) => {
+      let kids = []; ns.forEach(i => kids.push(...NODES[i].c));
+      if (+g === m) NODES[PROOT] && NODES[PROOT].c.forEach(w => kids.push(...NODES[w].c));
+      Object.entries(COUPLE).forEach(([ci, cp]) => { if (cp.gb >= 0 && F(cp.gb) === +g) kids.push(...NODES[ci].c) });
+      kids = kids.filter(k => !WIFE.has(k));
+      const same = (a, b) => { const x = norm(NODES[a].n), y = norm(NODES[b].n); return x === y || x.startsWith(y + ' ') || y.startsWith(x + ' ') };
+      for (let a = 0; a < kids.length; a++) for (let b = a + 1; b < kids.length; b++) if (F(kids[a]) !== F(kids[b]) && same(kids[a], kids[b])) U(kids[a], kids[b]);
+    });
+  })();
+  // people
+  const G = {}; NODES.forEach((x, i) => { const r = F(i); (G[r] = G[r] || []).push(i) });
+  const P = {}; // gid -> person
+  Object.keys(G).forEach(r => {
+    const ns = G[r];
+    const pick = ns.filter(i => !/ & /.test(NODES[i].n) && NODES[i].n !== 'The Prophet ﷺ').sort((a, b) => (inAdam(a) - inAdam(b)) || (NODES[b].n.length - NODES[a].n.length))[0];
+    const main = pick !== undefined ? pick : ns[0];
+    const solo = ns.filter(i => !/ & /.test(NODES[i].n)); const src = solo.length ? solo : ns;
+    const best = k => src.map(i => NODES[i][k]).filter(Boolean).sort((a, b) => b.length - a.length)[0] || '';
+    const cp = COUPLE[ns.find(i => COUPLE[i]) ];
+    let name = NODES[main].n; if (pick === undefined && cp) name = NODES[ns[0]].n;
+    ns.forEach(i => { const c = COUPLE[i]; if (!c) return; [[c.ga, c.a], [c.gb, c.b]].forEach(([g, nmx]) => { if (g >= 0 && F(g) === +r && nmx.length > name.length) name = nmx }) });
+    P[r] = {id: +r, nodes: ns, n: name, ar: best('ar'), d: String(NODES[main].d || best('d')).replace(/\s*·\s*wives: see the Wives tree/, ''), note: best('note'), prophet: ns.some(i => NODES[i].prophet), parents: [], children: [], spouses: [], see: []};
+  });
+  const pid = i => F(i);
+  const addU = (arr, v, extra) => { if (!arr.some(x => x.id === v)) arr.push(Object.assign({id: v}, extra || {})) };
+  NODES.forEach((x, i) => {
+    const me = pid(i);
+    if (x.p >= 0 && x.p !== PROOT){
+      const par = pid(x.p); if (par !== me){ addU(P[me].parents, par); const motherNode = WIFE.has(x.p) ? pid(x.p) : null; addU(P[par].children, me, motherNode !== null ? {} : {}); }
+    }
+    if (x.p === PROOT){ /* wives: spouse handled */ }
+    if (WIFE.has(x.p)){ addU(P[me].parents, pid(MUH)); addU(P[pid(MUH)].children, me, {mother: pid(x.p)}); const ex = P[pid(MUH)].children.find(c => c.id === me); if (ex) ex.mother = pid(x.p) }
+  });
+  EXTRA_PARENT.forEach(([ch, par]) => { const c = pid(ch), p = pid(par); if (c !== p){ addU(P[c].parents, p); addU(P[p].children, c) } });
+  SPOUSE.forEach(([a, b, lab]) => { const x = pid(a), y = pid(b); if (x === y) return; addU(P[x].spouses, y, {lab}); addU(P[y].spouses, x, {lab}) });
+  SEE.forEach(([a, b, la, lb]) => { const x = pid(a), y = pid(b); if (x === y) return; addU(P[x].see, y, {lab: la}); addU(P[y].see, x, {lab: lb}) });
+  // the Prophet's children are listed through their mothers; drop duplicates without a mother when a mother entry exists
+  const PEOPLE = Object.values(P).filter(p => !/^\(/.test(p.n) || p.children.length);
+  const isGroupName = s => /^\(/.test(s);
+  const FEMN = new Set(['aminah','arwa','hind','halah','fatimah','salma','sumayyah','nusaybah','halimah','barakah','khadijah','aisha','hafsah','zaynab','ruqayyah','safiyyah','maymunah','sawdah','juwayriyah','mariyah','ramlah','asma','lubabah','umaymah','atikah','hawwa','sarah','hajar','maryam','hannah','asiyah','jamilah','unaysah','al-shayma','zinnirah','sumayya','fakhitah','qutaylah','rayhanah','sirin','thuwaybah','umm']);
+  const FEM = n => / bint /.test(n) || FEMN.has(norm(n).replace(/[’]/g, '').split(/[ (]/)[0].replace(/’$/, ''));
+  function lineage(id){
+    // walk up: first parent each time; jump across "continues at" links; stop at Adam
+    const out = []; const seen = new Set(); let cur = P[id];
+    while (cur && !seen.has(cur.id) && out.length < 80){
+      seen.add(cur.id); out.push(cur.id);
+      let nx = null;
+      const fathers = cur.parents.map(p => P[p.id]).filter(Boolean);
+      const male = fathers.find(f => !FEM(f.n) && !isGroupName(f.n)) || fathers.find(f => !FEM(f.n)) || fathers[0];
+      if (male) nx = male;
+      else { const k = cur.nodes.find(i => CONT[i] !== undefined || (NODES[i].p < 0 && Object.keys(CONT).some(c => +c === i))); if (k !== undefined && CONT[k] !== undefined) nx = P[pid(CONT[k])] }
+      if (!nx){ // a root that is linked to the Adam tree by identity is already merged; also try its CONT
+        for (const i of cur.nodes) if (CONT[i] !== undefined){ nx = P[pid(CONT[i])]; break }
+      }
+      cur = nx;
+    }
+    return out;
+  }
+  window.TL2 = {P, NODES, lineage};
+
+  /* ================= router ================= */
+  const TLIST = [
+    {id: 'prophets', ic: IC.tl}, {id: 'prophet', ic: IC.tl}, {id: 'sahaba', ic: IC.tl}, {id: 'wives', ic: IC.tl}, {id: 'imams', ic: IC.tl}
+  ];
+  const tdef = id => TL.timelines.find(t => t.id === id);
+  const prev = window.renderTL;
+  window.renderTL = renderTL = function(id, focus){
+    const app = $('#app'); document.body.classList.remove('vfs');
+    if (!id) return hub();
+    if (id === 'marriages') return go('tl/tree-family/p' + pid(MUH));
+    if (id === 'prophets-tree') return go('tl/tree-family/c' + ADAM);
+    if (id === 'tree-family') return family(focus);
+    if (id === 'teachers') return teachers(focus);
+    if (tdef(id)) return timeline(id, focus);
+    return prev(id, focus);
+  };
+
+  function hub(){
+    const nPeople = PEOPLE.length, nSch = TL.teachers.length;
+    const card = (hash, ic, t, s, n) => `<button class="tl2c" onclick="go('${hash}')"><span class="ic">${ic}</span><span class="tx"><span class="t">${E(t)}</span><span class="s">${E(s)}</span></span>${n ? `<span class="n">${n}</span>` : ''}</button>`;
+    const tls = TLIST.map(x => { const t = tdef(x.id); const rows = t.eras.reduce((a, e) => a + e.rows.length, 0); return card('tl/' + x.id, x.ic, t.title, t.sub || '', rows) }).join('');
+    $('#app').innerHTML = head(L('Timelines', 'ٹائم لائنز'), 'الخط الزمني', L('History in order, family trees and chains of scholars. Tap any name to read about them.', 'تاریخ ترتیب سے، خاندانی شجرے اور علماء کے سلسلے۔ کسی نام پر ٹیپ کر کے پڑھیں۔')) +
+      `<h2 class="hh">${L('Timelines', 'ٹائم لائنز')}</h2><div class="tl2grid">${tls}</div>
+       <h2 class="hh">${L('Family & scholars', 'خاندان اور علماء')}</h2><div class="tl2grid">` +
+      card('tl/tree-family/p' + pid(MUH), IC.tree, L('Family tree', 'خاندانی شجرہ'), L('Anyone’s parents, spouses, children and line — the Prophet’s ﷺ family, his wives and the Companions', 'کسی کے والدین، شریکِ حیات، اولاد اور نسب'), nPeople) +
+      card('tl/tree-family/c' + ADAM, IC.line, L('Prophets’ lineage', 'انبیاء کا نسب'), L('Adam to Muhammad ﷺ, generation by generation', 'آدم سے محمد ﷺ تک، نسل در نسل'), '') +
+      card('tl/teachers', IC.teach, L('Teachers and students', 'استاد اور شاگرد'), L('From the Prophet ﷺ through the Companions to the later imams', 'نبی ﷺ سے صحابہ کے ذریعے بعد کے ائمہ تک'), nSch) +
+      `</div>`;
+    scrollTo(0, 0);
+  }
+
+  /* ================= unified timeline ================= */
+  function timeline(id, focus){
+    const t = tdef(id); const ctx = id === 'prophets' ? 'prophet' : id === 'wives' ? 'wife' : '';
+    let chart = '';
+    try { chart = id === 'imams' ? lifespans() : id === 'wives' ? wivesChart() : id === 'prophets' ? prophetsChart() : id === 'prophet' ? prophetLifeChart() : '' } catch (e){}
+    if (!chart){ const mx = Math.max(...t.eras.map(e => e.rows.length)); chart = `<div class="tl2bars">${t.eras.map((e, i) => `<button onclick="TL2JUMP(${i})"><span class="b" style="width:${Math.max(6, e.rows.length / mx * 100)}%"></span><span class="l">${E(e.era)}</span><span class="c">${e.rows.length}</span></button>`).join('')}</div>` }
+    const rows = t.eras.map((e, ei) => `<section class="tl2era" id="e${ei}"><div class="eh"><span class="k">${ei + 1}</span><div><b>${E(e.era)}</b><span>${E(e.sub || '')}</span></div><span class="c">${e.rows.length}</span></div>` +
+      e.rows.map((r, ri) => `<article class="tl2r" id="r${ei}-${ri}" data-q="${E(((r.who || '') + ' ' + (r.when || '') + ' ' + (r.text || '') + ' ' + (r.list || []).join(' ')).toLowerCase())}">
+        <div class="when">${r.when ? `<span class="w">${E(r.when)}</span>` : ''}${r.age ? `<span class="a">${L('age', 'عمر')} ${E(r.age)}</span>` : ''}</div>
+        ${r.who ? `<div class="who"><span class="nm">${E(r.who)}</span>${r.ar ? `<span class="arn" lang="ar">${E(r.ar)}</span>` : ''}${chips(r.who, ctx)}</div>` : ''}
+        ${r.text ? `<p class="x">${E(r.text)}</p>` : ''}${r.list && r.list.length ? `<ul>${r.list.map(li => `<li>${E(li)}</li>`).join('')}</ul>` : ''}
+        ${r.src ? `<div class="sr">${E(r.src)}</div>` : ''}${r.note ? `<div class="nt">${E(r.note)}</div>` : ''}</article>`).join('') + `</section>`).join('');
+    $('#app').innerHTML = back(L('Timelines', 'ٹائم لائنز'), 'tl') + head(t.title, '', E(t.sub || '')) +
+      `<div class="tl2bar"><label class="tl2s">${IC.srch}<input id="tl2q" type="search" placeholder="${L('Filter by name or word…', 'نام یا لفظ سے چھانٹیں…')}" autocomplete="off"></label><div class="tl2eras">${t.eras.map((e, i) => `<button data-e="${i}">${E(e.era)}</button>`).join('')}</div></div>` +
+      `<details class="tl2ov" ${store.get('tl2ov', true) ? 'open' : ''}><summary>${L('Overview', 'خلاصہ')}</summary><div class="ovb">${chart}</div></details>` +
+      `<div id="tl2rows">${rows}</div><p class="tl2none" hidden>${L('Nothing matches.', 'کچھ نہیں ملا۔')}</p>` + (t.foot ? `<p class="note">${E(t.foot)}</p>` : '');
+    const det = $('.tl2ov'); det.addEventListener('toggle', () => store.set('tl2ov', det.open));
+    document.querySelectorAll('.tl2eras button').forEach(b => b.onclick = () => TL2JUMP(+b.dataset.e));
+    const q = $('#tl2q'); q.oninput = () => {
+      const v = q.value.trim().toLowerCase(); let any = false;
+      document.querySelectorAll('.tl2era').forEach(sec => { let n = 0; sec.querySelectorAll('.tl2r').forEach(r => { const ok = !v || r.dataset.q.includes(v); r.hidden = !ok; if (ok) n++ }); sec.hidden = !n; if (n) any = true; sec.querySelector('.eh .c').textContent = n });
+      $('.tl2none').hidden = any;
+    };
+    // keep the era chip of the visible section highlighted
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ const i = e.target.id.slice(1); document.querySelectorAll('.tl2eras button').forEach(b => b.classList.toggle('on', b.dataset.e === i)); const on = $('.tl2eras button.on'); if (on) on.scrollIntoView({block: 'nearest', inline: 'center'}) } }), {rootMargin: '-40% 0px -55% 0px'});
+    document.querySelectorAll('.tl2era').forEach(s => io.observe(s));
+    if (focus && /^r\d+-\d+$/.test(focus)) setTimeout(() => { const el = document.getElementById(focus); if (el){ el.scrollIntoView({block: 'center'}); el.classList.add('hit') } }, 60);
+    else scrollTo(0, 0);
+  }
+  window.TL2JUMP = i => { const el = document.getElementById('e' + i); if (!el) return; const off = (($('#hdr') || {}).offsetHeight || 60) + (($('.tl2bar') || {}).offsetHeight || 0) + 8; scrollTo({top: el.getBoundingClientRect().top + scrollY - off, behavior: 'smooth'}) };
+
+  /* ================= family tree ================= */
+  const CLANS = [['Adam', L('Prophets’ lineage', 'انبیاء کا نسب')], ['Lu’ayy ibn Ghalib', L('All Quraysh', 'تمام قریش')], ['Hashim', 'Banu Hashim'], ['Umayyah ibn ‘Abd Shams', 'Banu Umayyah'], ['Taym ibn Murrah', 'Banu Taym'], ['‘Adi ibn Ka‘b', 'Banu ‘Adi'], ['Makhzum ibn Yaqazah', 'Banu Makhzum'], ['Zuhrah ibn Kilab', 'Banu Zuhrah'], ['‘Abd al-‘Uzza', 'Banu Asad'], ['Jumah ibn ‘Amr', 'Banu Jumah'], ['Sahm ibn ‘Amr', 'Banu Sahm'], ['‘Amir ibn Lu’ayy', 'Banu ‘Amir']]
+    .map(([n, l]) => [NODES.findIndex((x, i) => x.n === n && !inAdam(i) || (n === 'Adam' && i === ADAM)), l]).filter(([i]) => i >= 0);
+  const OTHER = NODES.map((x, i) => i).filter(i => NODES[i].p < 0 && i !== ADAM && i !== PROOT && NODES[i].n !== 'Lu’ayy ibn Ghalib' && !(COUPLE[i] && (COUPLE[i].ga >= 0 || COUPLE[i].gb >= 0)));
+  const chip = (id, sub, extra) => { const p = P[id]; if (!p) return ''; return `<button class="fp${p.prophet ? ' pr' : ''}${id === pid(MUH) ? ' mu' : ''}" onclick="go('tl/tree-family/p${id}')"><span class="n">${E(p.n)}</span>${sub !== false && (sub || p.d) ? `<span class="d">${E(sub || p.d)}</span>` : ''}${extra || ''}</button>` };
+  function famShell(mode, body, title){
+    $('#app').innerHTML = back(L('Timelines', 'ٹائم لائنز'), 'tl') + head(L('Family tree', 'خاندانی شجرہ'), 'شجرة النسب', '') +
+      `<div class="fam-top"><div class="seg2"><button class="${mode === 'p' ? 'on' : ''}" onclick="go('tl/tree-family/p${store.get('famP', pid(MUH))}')">${L('Person', 'شخصیت')}</button><button class="${mode === 'c' ? 'on' : ''}" onclick="go('tl/tree-family/c${store.get('famC', CLANS[2] ? CLANS[2][0] : ADAM)}')">${L('Clans', 'قبائل')}</button></div>
+       <label class="fam-s">${IC.srch}<input id="famq" type="search" placeholder="${L('Find a person…', 'کسی شخصیت کو تلاش کریں…')}" autocomplete="off"><div class="fam-sug" hidden></div></label></div>` + body;
+    const q = $('#famq'), sg = $('.fam-sug');
+    q.oninput = () => {
+      const v = norm(q.value); if (v.length < 2){ sg.hidden = true; return }
+      const hits = PEOPLE.filter(p => norm(p.n).includes(v)).sort((a, b) => norm(a.n).indexOf(v) - norm(b.n).indexOf(v) || a.n.length - b.n.length).slice(0, 12);
+      sg.innerHTML = hits.length ? hits.map(p => { const par = p.parents[0] ? P[p.parents[0].id] : null; return `<button onclick="go('tl/tree-family/p${p.id}')"><b>${E(p.n)}</b><span>${E(par ? (L('child of ', '') + par.n) : (p.d || ''))}</span></button>` }).join('') : `<p>${L('No one by that name.', 'اس نام سے کوئی نہیں۔')}</p>`;
+      sg.hidden = false;
+    };
+    q.onblur = () => setTimeout(() => sg.hidden = true, 200);
+  }
+  function family(focus){
+    if (!focus) focus = 'p' + store.get('famP', pid(MUH));
+    if (focus[0] === 'c') return clanView(+focus.slice(1));
+    let id = +focus.slice(1); if (!P[id]) id = pid(MUH); id = pid(id);
+    store.set('famP', id);
+    const p = P[id];
+    const lin = lineage(id);
+    const linHtml = lin.length > 1 ? `<div class="fam-lin"><span class="k">${L('Line', 'نسب')}</span><div class="ls">${lin.slice(1).map(i => `<button onclick="go('tl/tree-family/p${i}')" class="${isGroupName(P[i].n) ? 'g' : ''}">${E(P[i].n)}</button>`).join('<i>‹</i>')}</div></div>` : '';
+    const kids = p.children.slice().sort((a, b) => (a.mother || 0) - (b.mother || 0));
+    let kidsHtml = '';
+    if (kids.some(k => k.mother !== undefined)){
+      const by = {}; kids.forEach(k => { const m = k.mother !== undefined ? k.mother : -1; (by[m] = by[m] || []).push(k.id) });
+      kidsHtml = Object.entries(by).map(([m, ids]) => `<div class="fam-sub">${+m >= 0 ? `${L('with', 'بطن:')} <button class="lk" onclick="go('tl/tree-family/p${m}')">${E(P[m].n)}</button>` : L('others', 'دیگر')}</div><div class="fam-row">${ids.map(c => chip(c)).join('')}</div>`).join('');
+    } else kidsHtml = kids.length ? `<div class="fam-row">${kids.map(c => chip(c.id)).join('')}</div>` : '';
+    const sibs = []; p.parents.forEach(par => (P[par.id] ? P[par.id].children : []).forEach(c => { if (c.id !== id && !sibs.includes(c.id)) sibs.push(c.id) }));
+    const sp = p.spouses.map(s => { const ex = ((s.lab || '').match(/\(([^)]+)\)\s*$/) || [])[1]; return chip(s.id, (ex ? ex + ' · ' : '') + (P[s.id].d || '')) }).join('');
+    const sec = (t, html, n) => html ? `<section class="fam-sec"><h3>${t}${n ? ` <i>${n}</i>` : ''}</h3>${html}</section>` : '';
+    const clanOf = (() => { for (const i of p.nodes){ let k = i; while (k >= 0){ const c = CLANS.find(([ci]) => ci === k); if (c && c[0] !== ADAM) return c; k = NODES[k].p } } return null })();
+    const see = p.see.map(s => `<button class="lk" onclick="go('tl/tree-family/p${s.id}')">${E(s.lab || P[s.id].n)} ↗</button>`).join(' ');
+    const body = linHtml + `<div class="fam-card${p.prophet ? ' pr' : ''}">
+        <div class="nmr"><h2>${E(p.n)}</h2>${p.ar ? `<span class="ar" lang="ar">${E(p.ar)}</span>` : ''}</div>
+        ${p.d ? `<div class="d">${E(p.d)}</div>` : ''}${p.note ? `<p class="note2">${E(p.note)}</p>` : ''}
+        <div class="acts">${chips(p.n, p.prophet ? 'prophet' : (WIFE.has(p.nodes.find(i => WIFE.has(i))) ? 'wife' : ''))}${clanOf ? `<button class="lk" onclick="go('tl/tree-family/c${clanOf[0]}')">${E(clanOf[1])} ↗</button>` : ''}${see}</div></div>` +
+      sec(L('Parents', 'والدین'), p.parents.length ? `<div class="fam-row">${p.parents.map(x => chip(x.id)).join('')}</div>` : '') +
+      sec(p.spouses.length > 1 ? L('Spouses', 'شریکِ حیات') : L('Spouse', 'شریکِ حیات'), sp ? `<div class="fam-row">${sp}</div>` : '', p.spouses.length > 1 ? p.spouses.length : '') +
+      sec(L('Children', 'اولاد'), kidsHtml, kids.length > 1 ? kids.length : '') +
+      sec(L('Brothers and sisters', 'بہن بھائی'), sibs.length ? `<div class="fam-row">${sibs.map(s => chip(s)).join('')}</div>` : '', sibs.length > 1 ? sibs.length : '');
+    famShell('p', body);
+    scrollTo(0, 0);
+  }
+  function clanView(root){
+    if (!NODES[root]) root = CLANS[0][0];
+    store.set('famC', root);
+    const open = new Set(store.get('famOpen', []));
+    const kidsOf = i => NODES[i].c;
+    const row = (i, depth) => {
+      const x = NODES[i], k = kidsOf(i), id = pid(i), isOpen = depth < 2 || open.has(i);
+      return `<li class="${k.length ? (isOpen ? 'op' : 'sh') : ''}" data-i="${i}"><div class="r">${k.length ? `<button class="tg" aria-label="Open or close">${isOpen ? '−' : '+'}</button>` : '<span class="tg0"></span>'}<button class="nm${x.prophet ? ' pr' : ''}" onclick="go('tl/tree-family/p${id}')">${E(x.n)}</button>${x.ar ? `<span class="ar" lang="ar">${E(x.ar)}</span>` : ''}${k.length ? `<span class="cnt">${k.length}</span>` : ''}${x.d ? `<span class="d">${E(x.d)}</span>` : ''}</div>${k.length ? `<ul>${k.map(c => row(c, depth + 1)).join('')}</ul>` : ''}</li>`;
+    };
+    const lst = (arr) => arr.map(([i, l]) => `<button class="${i === root ? 'on' : ''}" onclick="go('tl/tree-family/c${i}')">${E(l)}</button>`).join('');
+    const body = `<div class="clan-chips">${lst(CLANS)}</div>
+      <details class="clan-more"${OTHER.includes(root) ? ' open' : ''}><summary>${L('Other families', 'دیگر خاندان')} <i>${OTHER.length}</i></summary><div class="clan-chips">${lst(OTHER.map(i => [i, NODES[i].n]))}</div></details>
+      <div class="clan-tools"><button onclick="TL2CLAN(1)">${L('Expand all', 'سب کھولیں')}</button><button onclick="TL2CLAN(0)">${L('Collapse', 'بند کریں')}</button></div>
+      <ul class="clan-tree">${row(root, 0)}</ul>`;
+    famShell('c', body);
+    $('.clan-tree').addEventListener('click', e => {
+      const tg = e.target.closest('.tg'); if (!tg) return;
+      const li = tg.closest('li'), i = +li.dataset.i; const op = li.classList.toggle('op'); li.classList.toggle('sh', !op); tg.textContent = op ? '−' : '+';
+      const s = new Set(store.get('famOpen', [])); op ? s.add(i) : s.delete(i); store.set('famOpen', [...s].slice(-400));
+    });
+    scrollTo(0, 0);
+  }
+  window.TL2CLAN = all => { document.querySelectorAll('.clan-tree li').forEach(li => { if (!li.querySelector('ul')) return; li.classList.toggle('op', !!all); li.classList.toggle('sh', !all); const tg = li.querySelector(':scope > .r > .tg'); if (tg) tg.textContent = all ? '−' : '+' }); if (!all){ const r = $('.clan-tree > li'); if (r){ r.classList.add('op'); r.classList.remove('sh'); r.querySelector('.tg').textContent = '−' } } };
+
+  /* ================= teachers and students ================= */
+  const TS = TL.teachers, TBY = {}; TS.forEach(t => TBY[t.id] = t);
+  const STU = {}; TS.forEach(t => (t.teachers || []).concat(t.via || []).forEach(x => (STU[x] = STU[x] || []).includes(t.id) || STU[x].push(t.id)));
+  const gname = g => (TL.gens || {})[g] || '';
+  function teachers(focus){
+    const mode = focus && focus[0] === 's' ? 's' : 'g';
+    let body = '';
+    const tchip = (id, extra) => { const t = TBY[id]; if (!t) return ''; return `<button class="fp" onclick="go('tl/teachers/s${id}')"><span class="n">${E(t.n)}</span><span class="d">${E(t.d || '')}</span>${extra || ''}</button>` };
+    if (mode === 's'){
+      const t = TBY[focus.slice(1)] || TBY.prophet; store.set('tchP', t.id);
+      const tc = (t.teachers || []), via = (t.via || []), st = STU[t.id] || [];
+      body = `<div class="fam-lin"><span class="k">${L('Generation', 'طبقہ')} ${t.gen}</span><div class="ls"><button onclick="go('tl/teachers/g${t.gen}')">${E(gname(t.gen))}</button></div></div>
+        <div class="fam-card"><div class="nmr"><h2>${E(t.n)}</h2>${t.ar ? `<span class="ar" lang="ar">${E(t.ar)}</span>` : ''}</div>${t.d ? `<div class="d">${E(t.d)}</div>` : ''}${t.role ? `<p class="role">${E(t.role)}</p>` : ''}${t.note ? `<p class="note2">${E(t.note)}</p>` : ''}<div class="acts">${chips(t.n, t.id === 'prophet' ? 'prophet' : '')}</div></div>` +
+        (tc.length ? `<section class="fam-sec"><h3>${L('Learned from', 'جن سے سیکھا')} <i>${tc.length}</i></h3><div class="fam-row">${tc.map(x => tchip(x)).join('')}</div></section>` : '') +
+        (via.length ? `<section class="fam-sec"><h3>${L('Studied their school through', 'ان کے مکتب سے وابستگی')}</h3><div class="fam-row">${via.map(x => tchip(x)).join('')}</div></section>` : '') +
+        (st.length ? `<section class="fam-sec"><h3>${L('Students', 'شاگرد')} <i>${st.length}</i></h3><div class="fam-row">${st.map(x => tchip(x)).join('')}</div></section>` : '');
+    } else {
+      const g0 = focus && focus[0] === 'g' ? +focus.slice(1) : null;
+      const gens = [...new Set(TS.map(t => t.gen))].sort((a, b) => a - b);
+      body = `<div class="clan-chips">${gens.map(g => `<button class="${g === g0 ? 'on' : ''}" onclick="TL2GEN(${g})">${g}. ${E(gname(g).replace(/\s*\(.*\)/, ''))}</button>`).join('')}</div>` +
+        gens.map(g => `<section class="fam-sec gen" id="g${g}"><h3>${g}. ${E(gname(g))} <i>${TS.filter(t => t.gen === g).length}</i></h3><div class="fam-row">${TS.filter(t => t.gen === g).map(t => tchip(t.id, (STU[t.id] || []).length ? `<span class="st">${(STU[t.id] || []).length} ${L('students', 'شاگرد')}</span>` : '')).join('')}</div></section>`).join('');
+    }
+    $('#app').innerHTML = back(L('Timelines', 'ٹائم لائنز'), 'tl') + head(L('Teachers and students', 'استاد اور شاگرد'), 'سلسلة العلماء', L('Who learned from whom — tap a scholar to see their teachers and students.', 'کس نے کس سے سیکھا — کسی عالم پر ٹیپ کریں۔')) +
+      `<div class="fam-top"><div class="seg2"><button class="${mode === 's' ? 'on' : ''}" onclick="go('tl/teachers/s${store.get('tchP', 'prophet')}')">${L('Scholar', 'عالم')}</button><button class="${mode === 'g' ? 'on' : ''}" onclick="go('tl/teachers/g')">${L('By generation', 'طبقات')}</button></div>
+       <label class="fam-s">${IC.srch}<input id="famq" type="search" placeholder="${L('Find a scholar…', 'کسی عالم کو تلاش کریں…')}" autocomplete="off"><div class="fam-sug" hidden></div></label></div>` + body;
+    const q = $('#famq'), sg = $('.fam-sug');
+    q.oninput = () => { const v = norm(q.value); if (v.length < 2){ sg.hidden = true; return } const hits = TS.filter(t => norm(t.n).includes(v)).slice(0, 12); sg.innerHTML = hits.length ? hits.map(t => `<button onclick="go('tl/teachers/s${t.id}')"><b>${E(t.n)}</b><span>${E(t.d || '')}</span></button>`).join('') : `<p>${L('No one by that name.', 'اس نام سے کوئی نہیں۔')}</p>`; sg.hidden = false };
+    q.onblur = () => setTimeout(() => sg.hidden = true, 200);
+    if (mode === 'g' && focus && focus.length > 1) setTimeout(() => TL2GEN(+focus.slice(1)), 30); else scrollTo(0, 0);
+  }
+  window.TL2GEN = g => { const el = document.getElementById('g' + g); if (el) scrollTo({top: el.getBoundingClientRect().top + scrollY - ((($('#hdr') || {}).offsetHeight || 60) + 10), behavior: 'smooth'}) };
+  if (/^#tl(\/|$)/.test(location.hash)) setTimeout(() => render(), 0);
 })();
 </script>
 </body>
