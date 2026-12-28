@@ -841,6 +841,7 @@ input[type=range]{accent-color:var(--green)}
 :root[data-theme="dark"] .nr .no.fcdot{background:color-mix(in srgb,var(--c) 62%,#fff 12%)!important;color:#fff!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nr .no.fcdot{background:color-mix(in srgb,var(--c) 62%,#fff 12%)!important}}
 .rbar{top:var(--hh,74px)!important;z-index:15!important}
+.rbar{margin:-20px -16px 12px!important}
 /* ===== extras: my notes, highlights, ayah pop-ups, backup, Urdu ===== */
 .sh .myb{margin-left:auto;display:inline-flex;gap:4px;align-self:center;flex:none}
 .myb{display:inline-flex;gap:4px}
@@ -946,6 +947,9 @@ a.ayl{color:var(--green);text-decoration:underline;text-decoration-style:dotted;
 .rd h2.myhead,.rd h3.myhead{position:relative;padding-right:76px}
 .rd h2.myhead .myb,.rd h3.myhead .myb{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 .lang-ur .qsbar .search input::placeholder{font-family:Nast,serif;direction:rtl;text-align:right}
+.lang-ur .ph .tt{direction:rtl;text-align:right;flex:1}
+.lang-ur h2.hh,.lang-ur .sgl{direction:rtl;text-align:right}
+.lang-ur .qsbar .search input:placeholder-shown{direction:rtl;text-align:right}
 /* ===== Timelines v2 ===== */
 .tl2grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:0 0 22px}
 .tl2c{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer;box-shadow:var(--shadow);min-height:72px}
