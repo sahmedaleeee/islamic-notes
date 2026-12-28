@@ -1144,6 +1144,7 @@ function isDark(){ return prefs.theme === 'dark' }
 function applyPrefs(){
  const R = document.documentElement.style;
  R.setProperty('--ar', prefs.ar + 'px'); R.setProperty('--rdf', prefs.rd + 'px');
+ if (prefs.thv !== 2) { prefs.theme = 'light'; prefs.thv = 2 }
  if (!['light','sepia','dark'].includes(prefs.theme)) prefs.theme = 'light';
  document.documentElement.setAttribute('data-theme', prefs.theme === 'dark' ? 'dark' : 'light');
  if (prefs.theme === 'sepia') document.documentElement.setAttribute('data-tone', 'sepia'); else document.documentElement.removeAttribute('data-tone');
