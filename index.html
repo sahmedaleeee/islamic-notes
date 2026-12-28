@@ -1070,6 +1070,23 @@ a.ayl{color:var(--green);text-decoration:underline;text-decoration-style:dotted;
 .clan-tree .d{font-size:12.5px;color:var(--muted);flex-basis:100%;margin-left:32px;line-height:1.35}
 .clan-tree .cnt{font:700 11px Sans,system-ui,sans-serif;color:var(--muted);background:var(--bg);border-radius:999px;padding:1px 7px}
 @media (max-width:560px){.tl2grid{grid-template-columns:1fr}.fam-row{grid-template-columns:1fr 1fr}.fam-card h2{font-size:19px}.tl2r{margin-left:10px}.seg2 button{padding:8px 13px}}
+/* ===== Reading themes: Paper (light), Sepia, Night (dark) ===== */
+:root[data-theme="light"]:not([data-tone]){
+ --bg:#fbfaf7;--card:#ffffff;--card2:#f7f5f0;--line:#e8e3d8;--sel:#fff3cf;
+}
+:root[data-tone="sepia"]{
+ --bg:#f1e6cf;--card:#f8efdc;--card2:#f4e9d2;--ink:#3b2f22;--ink2:#4d3f2f;--muted:#76664f;--line:#dcc9a4;
+ --green:#6a4f2c;--green2:#87673d;--btn:#6a4f2c;--btn2:#87673d;--gold:#9a6f2a;--goldl:#c9a25a;--goldbg:#efdfb9;
+ --soft:#ece0c4;--tip:#f0dfb8;--tipb:#a5742e;--arink:#2c2216;--hdr:#5c4630;--hdrink:#fbf1dc;--sel:#ecd59c;
+ --shadow:0 1px 2px rgba(80,55,20,.08),0 4px 14px rgba(80,55,20,.07);--onbtn:#fbf1dc;
+}
+:root[data-tone="sepia"] body{background:var(--bg);color:var(--ink)}
+:root[data-tone="sepia"] header#hdr{border-bottom-color:#c9a25a}
+:root[data-tone="sepia"] .rd .arin,:root[data-tone="sepia"] .rd .arimg,:root[data-tone="sepia"] .rd .pgimg{mix-blend-mode:multiply;filter:sepia(.35) contrast(1.02)}
+:root[data-tone="sepia"] input,:root[data-tone="sepia"] textarea,:root[data-tone="sepia"] select{background-color:var(--card2);color:var(--ink);border-color:var(--line)}
+:root[data-tone="sepia"] .qsbar .search input{background:rgba(255,245,225,.16);color:#fbf1dc}
+:root[data-tone="sepia"] .qsbar .search input::placeholder{color:rgba(251,241,220,.75)}
+:root[data-tone="sepia"] .fcc{background:var(--card)}
 
 html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,input,label{touch-action:manipulation}</style>
 </head>
@@ -1087,7 +1104,7 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjus
  <div class="opt"><span>Reading text size</span><input type="range" id="rdSize" min="14" max="24" step="1"></div>
  <div class="opt"><span>Open translation by default</span><input type="checkbox" id="openTr"></div>
  <div class="opt"><span>Open transliteration by default</span><input type="checkbox" id="openTl"></div>
- <div class="opt"><span>Theme</span><span class="seg" id="theme"><button data-v="auto">Auto</button><button data-v="light">Light</button><button data-v="dark">Dark</button></span></div>
+ <div class="opt"><span>Theme</span><span class="seg" id="theme"><button data-v="light">Paper</button><button data-v="sepia">Sepia</button><button data-v="dark">Night</button></span></div>
  <div class="opt"><span>Reset today’s counters</span><button class="chip" id="resetAll">Reset</button></div>
  <p class="note">Everything — the adhkar and all the study notes — is stored inside this one file, so it works fully offline on a computer, phone or tablet. Only the optional recitation audio for Qur’anic adhkar streams from everyayah.com. Your counters, reading positions and settings are saved on each device separately.</p>
  <button class="chip" id="closeSheet" style="margin-top:10px">Close</button>
@@ -1123,12 +1140,14 @@ const IC = {
  up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 15l6-6 6 6"/></svg>',
  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>'};
 
-function isDark(){ return prefs.theme === 'dark' || (prefs.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches) }
+function isDark(){ return prefs.theme === 'dark' }
 function applyPrefs(){
  const R = document.documentElement.style;
  R.setProperty('--ar', prefs.ar + 'px'); R.setProperty('--rdf', prefs.rd + 'px');
- if (prefs.theme === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', prefs.theme);
- $('#themeColor').content = isDark() ? '#0f1d19' : '#1d5c4d';
+ if (!['light','sepia','dark'].includes(prefs.theme)) prefs.theme = 'light';
+ document.documentElement.setAttribute('data-theme', prefs.theme === 'dark' ? 'dark' : 'light');
+ if (prefs.theme === 'sepia') document.documentElement.setAttribute('data-tone', 'sepia'); else document.documentElement.removeAttribute('data-tone');
+ $('#themeColor').content = isDark() ? '#16151a' : prefs.theme === 'sepia' ? '#5c4630' : '#1f5f5b';
  $('#arSize').value = prefs.ar; $('#rdSize').value = prefs.rd; $('#openTr').checked = prefs.openTr; $('#openTl').checked = prefs.openTl;
  document.querySelectorAll('#theme button').forEach(b => b.classList.toggle('on', b.dataset.v === prefs.theme));
  store.set('prefs', prefs);
@@ -2332,8 +2351,8 @@ if (/^#feed(\/|$)/.test(location.hash)) route();
     new MutationObserver(() => back.classList.toggle('on', sh.classList.contains('on'))).observe(sh, {attributes: true, attributeFilter: ['class']});
   }
   // ---- browser bar colour follows the theme ----
-  const tc = () => { const m = $('#themeColor'); if (!m) return; const t = document.documentElement.getAttribute('data-theme'); const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; const v = dark ? '#16151a' : '#1f5f5b'; if (m.content !== v) m.content = v };
-  new MutationObserver(tc).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+  const tc = () => { const m = $('#themeColor'); if (!m) return; const t = document.documentElement.getAttribute('data-theme'); const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; const v = dark ? '#16151a' : document.documentElement.getAttribute('data-tone') === 'sepia' ? '#5c4630' : '#1f5f5b'; if (m.content !== v) m.content = v };
+  new MutationObserver(tc).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme', 'data-tone']});
   new MutationObserver(tc).observe($('#themeColor') || document.head, {attributes: true}); tc();
   // ---- welcome tour ----
   const STEPS = [
@@ -2685,7 +2704,7 @@ if (/^#feed(\/|$)/.test(location.hash)) route();
     'Scroll & learn': 'اسکرول کریں، سیکھیں', 'Swipe through a topic in order': 'کسی موضوع کو ترتیب سے پڑھیں',
     'Prophets': 'انبیاء', 'Mothers of the Believers': 'امہات المؤمنین', 'Sahaba': 'صحابہ کرام', 'Imams & Scholars': 'ائمہ و علماء', 'Surahs': 'سورتیں', 'Topics': 'موضوعات',
     'Dua Notes': 'دعا نوٹس', 'Hajj Notes': 'حج نوٹس', 'Yaqeen eBooks': 'یقین ای بکس',
-    'Settings': 'ترتیبات', 'Theme': 'تھیم', 'Auto': 'خودکار', 'Light': 'روشن', 'Dark': 'تاریک', 'Text size': 'متن کا سائز', 'Arabic size': 'عربی کا سائز', 'Reading text size': 'مطالعہ کا سائز',
+    'Settings': 'ترتیبات', 'Theme': 'تھیم', 'Auto': 'خودکار', 'Light': 'روشن', 'Dark': 'تاریک', 'Paper': 'کاغذ', 'Sepia': 'سیپیا', 'Night': 'رات', 'Text size': 'متن کا سائز', 'Arabic size': 'عربی کا سائز', 'Reading text size': 'مطالعہ کا سائز',
     'Du‘a cards': 'دعا کارڈز', 'Open translation by default': 'ترجمہ پہلے سے کھلا رکھیں', 'Open transliteration by default': 'تلفظ پہلے سے کھلا رکھیں',
     'Dhikr counters': 'اذکار کی گنتی', 'Reset today’s counters': 'آج کی گنتی صاف کریں', 'Reset': 'صاف کریں',
     'Pick one to open it. Tap any person to read their notes.': 'کوئی ایک کھولیں۔ کسی شخصیت پر ٹیپ کر کے اس کے نوٹس پڑھیں۔',
